@@ -158,7 +158,7 @@ export function HeroSection() {
               </Link>
 
               <Link
-                href="https://coaching.telanganachessacademy.com/login"
+                href="https://app.chesslang.com/login"
                 target="_blank"
               >
                 <Button
