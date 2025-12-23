@@ -21,7 +21,7 @@ export function Header() {
     { name: "Home", href: "/" },
     {
       name: "Online Coaching",
-      href: "https://coaching.telanganachessacademy.com/",
+      href: "https://app.chesslang.com/login",
       isExternal: true,
     },
     {
