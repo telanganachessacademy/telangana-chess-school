@@ -158,7 +158,7 @@ export function HeroSection() {
               </Link>
 
               <Link
-                href="https://app.chesslang.com/login"
+                href="https://svc-ui-7.netlify.app/login"
                 target="_blank"
               >
                 <Button
