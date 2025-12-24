@@ -21,7 +21,7 @@ export function Header() {
     { name: "Home", href: "/" },
     {
       name: "Online Coaching",
-      href: "https://app.chesslang.com/login",
+      href: "https://svc-ui-7.netlify.app/login",
       isExternal: true,
     },
     {
