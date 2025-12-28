@@ -33,7 +33,7 @@ export function HeroSection() {
     {
       href: "https://meet.jit.si/TelanganaChessAcademy",
       icon: Play,
-      label: "Start Call",
+      label: "START CALL",
       color: "#2B6CB0",
       bg: "from-cyan-500 to-blue-500",
     },
