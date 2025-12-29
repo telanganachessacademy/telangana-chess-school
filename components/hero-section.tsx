@@ -99,7 +99,6 @@ export function HeroSection() {
     "/slider1.jpg",
     "/slider2.jpg",
     "/slider3.jpg",
-    "https://www.bharatchessacademy.com/hero-6.jpg",
     "https://www.bharatchessacademy.com/hero-6.jpg"
   ];
 
