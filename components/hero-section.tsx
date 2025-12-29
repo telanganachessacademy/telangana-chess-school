@@ -35,7 +35,7 @@ export function HeroSection() {
     {
       href: "https://meet.google.com/wuk-nfie-mgx",
       icon: Play,
-      label: "Call Naresh",
+      label: "Call NARESH",
       bg: "from-orange-500 to-amber-600",
     },
     {
