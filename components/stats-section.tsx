@@ -38,7 +38,7 @@ export function StatsSection() {
       <div className="container mx-auto px-6 max-w-7xl">
         {/* Heading */}
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+          <h2 className="text-4xl md:text-4xl font-bold text-gray-900 mb-4">
             Our Achievements
           </h2>
           <p className="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto">
@@ -66,9 +66,9 @@ export function StatsSection() {
                 </div>
 
                 {/* Number */}
-                <div className="text-5xl md:text-6xl font-extrabold text-gray-900 mb-2">
+                <div className="text-5xl md:text-3xl font-extrabold text-gray-900 mb-2">
                   {stat.value}
-                  <span className={`text-4xl md:text-5xl ${stat.color}`}>
+                  <span className={`text-4xl md:text-2xl ${stat.color}`}>
                     {stat.suffix}
                   </span>
                 </div>
