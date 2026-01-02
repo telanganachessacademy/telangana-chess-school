@@ -98,7 +98,7 @@ export function HeroSection() {
               <div className="w-8 h-8 bg-emerald-600 rounded-full flex items-center justify-center">
                 <Crown className="w-4 h-4 text-white" />
               </div>
-              <span className="font-bold text-emerald-600">Whatsapp +91 98 64 64 64 81</span>
+              <span className="font-bold text-emerald-600"> +91 98 64 64 64 81</span>
               <Sparkles className="w-5 h-5 text-yellow-500" />
             </div>
 
@@ -119,7 +119,7 @@ export function HeroSection() {
                   className="bg-red-600 hover:bg-red-700 text-white font-bold px-8 py-7 rounded-2xl shadow-xl transition-all duration-300 text-lg group w-full sm:w-auto"
                 >
                   <Trophy className="w-5 h-5 mr-2" />
-                  EVENTS
+                  Events & Tournaments
                   <ChevronRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" />
                 </Button>
               </Link>
