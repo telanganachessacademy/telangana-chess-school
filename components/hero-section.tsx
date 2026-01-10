@@ -113,7 +113,7 @@ export function HeroSection() {
             {/* Primary CTA Buttons - Different Colors */}
             <div className="flex flex-col sm:flex-row gap-4 relative z-20">
               {/* Button 1: Deep Red */}
-              <Link href="https://telanganachessacademy.com/tournaments/" target="_blank">
+              <Link href="https://www.telanganachessacademy.com/events" target="_blank">
                 <Button
                   size="lg"
                   className="bg-red-600 hover:bg-red-700 text-white font-bold px-8 py-7 rounded-2xl shadow-xl transition-all duration-300 text-lg group w-full sm:w-auto"
