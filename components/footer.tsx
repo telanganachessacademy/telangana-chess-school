@@ -26,7 +26,7 @@ export function Footer() {
     { name: "About", href: "/about" },
     { name: "Courses", href: "/courses" },
     { name: "Coaches", href: "/coaches" },
-    { name: "Events", href: "/events" },
+    { name: "Events", href: "https://www.telanganachessacademy.com/events" },
     { name: "Contact", href: "/contact" },
   ];
 
