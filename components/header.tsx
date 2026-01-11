@@ -20,13 +20,13 @@ export function Header() {
   const navItems: NavItem[] = [
     { name: "Home", href: "/" },
     {
-      name: "Online Coaching",
+      name: "ONLINE COACHING",
       href: "https://svc-ui-7.netlify.app/login",
       isExternal: true,
     },
     {
-      name: "Events",
-      href: "https://telanganachessacademy.com/tournaments",
+      name: "EVENTS",
+      href: "https://telanganachessacademy.com/events",
       isExternal: true,
     },
     { name: "Courses", href: "/courses" },
