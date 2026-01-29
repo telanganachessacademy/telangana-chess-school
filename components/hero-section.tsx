@@ -21,7 +21,7 @@ export function HeroSection() {
   // 6 Meeting Links - All with different color gradients
   const meetingLinks = [
     {
-      href: "https://meet.google.com/vjj-cfpx-dav?pli=1",
+      href: "https://meet.google.com/nhx-mfzc-fsi",
       icon: Video,
       label: "G-MEET",
       bg: "from-blue-600 to-indigo-700",
@@ -33,27 +33,27 @@ export function HeroSection() {
       bg: "from-cyan-500 to-teal-600",
     },
     {
-      href: "https://meet.google.com/wuk-nfie-mgx",
+      href: "https://meet.google.com/isn-hyzm-bdk",
       icon: Play,
-      label: "NARESH NAIK",
+      label: "TCA MEETING",
       bg: "from-orange-500 to-amber-600",
     },
     {
-      href: "https://meet.google.com/atu-ziid-ojg",
+      href: "https://meet.google.com/mwk-zhcq-fts",
       icon: Sparkles,
-      label: "TCS Meeting",
+      label: "BCA MEETING",
       bg: "from-emerald-600 to-green-700",
     },
     {
-      href: "https://meet.google.com/uux-vyxa-pgq",
+      href: "https://meet.google.com/azx-brjh-ccv",
       icon: Bell,
-      label: "BCA Meeting",
+      label: "HCI MEETING",
       bg: "from-rose-500 to-pink-600",
     },
     {
-      href: "https://meet.google.com/mxj-uwyj-vzp",
+      href: "https://meet.google.com/aoq-xcnz-mwx",
       icon: Bell,
-      label: "Call Rohith",
+      label: "NARESH NAIK",
       bg: "from-indigo-600 to-purple-700",
     },
   ];
