@@ -29,7 +29,7 @@ export function Header() {
       href: "https://telanganachessacademy.com/events",
       isExternal: true,
     },
-    { name: "Courses", href: "/courses" },
+    { name: "COURSES", href: "/courses" },
     // {
     //   name: "About",
     //   href: "/about",
