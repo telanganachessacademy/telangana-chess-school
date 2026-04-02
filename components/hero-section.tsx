@@ -35,7 +35,7 @@ export function HeroSection() {
     {
       href: "https://meet.google.com/nhx-mfzc-fsi",
       icon: Play,
-      label: "G-MEET",
+      label: "G MEET",
       bg: "from-orange-500 to-amber-600",
     },
     {
