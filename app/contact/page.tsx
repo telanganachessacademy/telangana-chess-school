@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import emailjs from "@emailjs/browser";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -26,8 +27,8 @@ import {
   Sparkles,
   Target,
   Zap,
+  Loader2,
 } from "lucide-react";
-import Link from "next/link";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -40,6 +41,7 @@ export default function ContactPage() {
   });
 
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSending, setIsSending] = useState(false);
 
   const inquiryTypes = [
     "General Information",
@@ -65,37 +67,46 @@ export default function ContactPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsSending(true);
+
+    // 🛑 YOU MUST REPLACE THESE THREE STRINGS WITH YOUR ACTUAL KEYS FROM EMAILJS DASHBOARD
+    const SERVICE_ID = "service_277ip99"; 
+    const TEMPLATE_ID = "template_s9g6lti";
+    const PUBLIC_KEY = "TSfE8gYMWCMjb7G4h";
+
+    const templateParams = {
+      from_name: formData.name,
+      from_email: formData.email,
+      phone: formData.phone,
+      subject: formData.subject,
+      inquiry_type: formData.inquiryType,
+      message: formData.message,
+    };
+
     try {
-      const response = await fetch("https://formspree.io/f/xldwygeq", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(formData),
-      });
-      if (response.ok) {
+      const result = await emailjs.send(
+        SERVICE_ID,
+        TEMPLATE_ID,
+        templateParams,
+        PUBLIC_KEY
+      );
+
+      if (result.status === 200) {
         setIsSubmitted(true);
-        setFormData({
-          name: "",
-          email: "",
-          phone: "",
-          subject: "",
-          message: "",
-          inquiryType: "",
-        });
-        setTimeout(() => setIsSubmitted(false), 3000);
-      } else {
-        alert("Error sending message.");
+        setFormData({ name: "", email: "", phone: "", subject: "", message: "", inquiryType: "" });
       }
-    } catch (error) {
-      alert("Error sending message.");
+    } catch (error: any) {
+      // This will show the ACTUAL error message from EmailJS server
+      console.error("FULL ERROR:", error);
+      alert(`ERROR: ${error.text || "Check if you replaced the IDs in the code"}`);
+    } finally {
+      setIsSending(false);
     }
   };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-cyan-50 py-10">
-      {/* Animated Background */}
+      {/* Animated Background Elements */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
         <div className="absolute -top-40 -right-40 w-80 h-80 bg-blue-200 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse"></div>
         <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-cyan-200 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse delay-1000"></div>
@@ -117,19 +128,9 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Contact Information */}
+      {/* Contact Information Cards */}
       <section className="relative py-12 px-4">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-3xl font-bold mb-6 bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent">
-              How to Reach Us
-            </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Multiple ways to connect with our chess experts
-            </p>
-          </div>
-
-          {/* Contact Info Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
             {[
               {
@@ -170,9 +171,7 @@ export default function ContactPage() {
                   <h3 className="text-xl font-bold mb-3 text-gray-800">{title}</h3>
                   <div className="space-y-1">
                     {details.map((d, i) => (
-                      <p key={i} className="text-gray-600 text-sm leading-relaxed">
-                        {d}
-                      </p>
+                      <p key={i} className="text-gray-600 text-sm leading-relaxed">{d}</p>
                     ))}
                   </div>
                 </CardContent>
@@ -180,7 +179,6 @@ export default function ContactPage() {
             ))}
           </div>
 
-          {/* Main Content Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             {/* Contact Form */}
             <Card className="bg-white/80 backdrop-blur-sm border-2 border-gray-200/50 rounded-3xl shadow-2xl">
@@ -207,36 +205,32 @@ export default function ContactPage() {
                   <form onSubmit={handleSubmit} className="space-y-6">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div className="space-y-2">
-                        <Label htmlFor="name" className="text-gray-700 font-semibold text-base">
-                          Full Name *
-                        </Label>
+                        <Label htmlFor="name" className="text-gray-700 font-semibold text-base">Full Name *</Label>
                         <div className="relative">
                           <User className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
                           <Input
                             id="name"
-                            name="name"
+                            disabled={isSending}
                             value={formData.name}
                             onChange={e => handleInputChange("name", e.target.value)}
                             required
-                            className="pl-10 h-12 border-2 border-gray-200 focus:border-blue-500 rounded-xl text-base"
-                            placeholder="Enter your full name"
+                            className="pl-10 h-12 border-2 border-gray-200 focus:border-blue-500 rounded-xl"
+                            placeholder="Enter your name"
                           />
                         </div>
                       </div>
                       <div className="space-y-2">
-                        <Label htmlFor="email" className="text-gray-700 font-semibold text-base">
-                          Email Address *
-                        </Label>
+                        <Label htmlFor="email" className="text-gray-700 font-semibold text-base">Email Address *</Label>
                         <div className="relative">
                           <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
                           <Input
                             type="email"
                             id="email"
-                            name="email"
+                            disabled={isSending}
                             value={formData.email}
                             onChange={e => handleInputChange("email", e.target.value)}
                             required
-                            className="pl-10 h-12 border-2 border-gray-200 focus:border-blue-500 rounded-xl text-base"
+                            className="pl-10 h-12 border-2 border-gray-200 focus:border-blue-500 rounded-xl"
                             placeholder="your.email@example.com"
                           />
                         </div>
@@ -245,37 +239,32 @@ export default function ContactPage() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div className="space-y-2">
-                        <Label htmlFor="phone" className="text-gray-700 font-semibold text-base">
-                          Phone Number
-                        </Label>
+                        <Label htmlFor="phone" className="text-gray-700 font-semibold text-base">Phone Number</Label>
                         <div className="relative">
                           <Phone className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
                           <Input
                             id="phone"
-                            name="phone"
+                            disabled={isSending}
                             value={formData.phone}
                             onChange={e => handleInputChange("phone", e.target.value)}
-                            className="pl-10 h-12 border-2 border-gray-200 focus:border-blue-500 rounded-xl text-base"
+                            className="pl-10 h-12 border-2 border-gray-200 focus:border-blue-500 rounded-xl"
                             placeholder="+91 9876543210"
                           />
                         </div>
                       </div>
                       <div className="space-y-2">
-                        <Label className="text-gray-700 font-semibold text-base">
-                          Inquiry Type *
-                        </Label>
+                        <Label className="text-gray-700 font-semibold text-base">Inquiry Type *</Label>
                         <Select
+                          disabled={isSending}
                           value={formData.inquiryType}
                           onValueChange={value => handleInputChange("inquiryType", value)}
                         >
-                          <SelectTrigger className="w-full h-12 border-2 border-gray-200 focus:border-blue-500 rounded-xl text-base">
+                          <SelectTrigger className="w-full h-12 border-2 border-gray-200 focus:border-blue-500 rounded-xl">
                             <SelectValue placeholder="Select inquiry type" />
                           </SelectTrigger>
                           <SelectContent>
                             {inquiryTypes.map((type, i) => (
-                              <SelectItem key={i} value={type} className="text-base">
-                                {type}
-                              </SelectItem>
+                              <SelectItem key={i} value={type}>{type}</SelectItem>
                             ))}
                           </SelectContent>
                         </Select>
@@ -283,77 +272,67 @@ export default function ContactPage() {
                     </div>
 
                     <div className="space-y-2">
-                      <Label htmlFor="subject" className="text-gray-700 font-semibold text-base">
-                        Subject *
-                      </Label>
+                      <Label htmlFor="subject" className="text-gray-700 font-semibold text-base">Subject *</Label>
                       <Input
                         id="subject"
-                        name="subject"
+                        disabled={isSending}
                         value={formData.subject}
                         onChange={e => handleInputChange("subject", e.target.value)}
                         required
-                        className="h-12 border-2 border-gray-200 focus:border-blue-500 rounded-xl text-base"
-                        placeholder="Brief subject of your message"
+                        className="h-12 border-2 border-gray-200 focus:border-blue-500 rounded-xl"
+                        placeholder="Brief subject"
                       />
                     </div>
 
                     <div className="space-y-2">
-                      <Label htmlFor="message" className="text-gray-700 font-semibold text-base">
-                        Message *
-                      </Label>
+                      <Label htmlFor="message" className="text-gray-700 font-semibold text-base">Message *</Label>
                       <Textarea
                         id="message"
-                        name="message"
+                        disabled={isSending}
                         value={formData.message}
                         onChange={e => handleInputChange("message", e.target.value)}
                         rows={6}
                         required
-                        className="border-2 border-gray-200 focus:border-blue-500 rounded-xl text-base resize-none"
-                        placeholder="Tell us about your chess journey and how we can help..."
+                        className="border-2 border-gray-200 focus:border-blue-500 rounded-xl resize-none"
+                        placeholder="Tell us about your chess journey..."
                       />
                     </div>
 
                     <Button
                       type="submit"
-                      className="w-full h-14 bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 font-semibold text-lg"
+                      disabled={isSending}
+                      className="w-full h-14 bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white rounded-2xl shadow-lg transition-all duration-300 font-semibold text-lg"
                     >
-                      <Send className="w-5 h-5 mr-3" />
-                      Send Message
+                      {isSending ? (
+                        <><Loader2 className="w-5 h-5 mr-3 animate-spin" /> Sending...</>
+                      ) : (
+                        <><Send className="w-5 h-5 mr-3" /> Send Message</>
+                      )}
                     </Button>
                   </form>
                 )}
               </CardContent>
             </Card>
 
-            {/* Map Section */}
+            {/* Map and Info Section */}
             <div className="space-y-8">
-              {/* Map */}
               <Card className="bg-white/80 backdrop-blur-sm border-2 border-gray-200/50 rounded-3xl shadow-2xl overflow-hidden">
                 <CardContent className="p-0">
                   <div className="p-6 bg-gradient-to-r from-blue-500 to-cyan-500 text-white">
                     <h3 className="text-2xl font-bold flex items-center gap-3">
-                      <MapPin className="w-6 h-6" />
-                      Our Location
+                      <MapPin className="w-6 h-6" /> Our Location
                     </h3>
-                    <p className="text-blue-100 mt-2">Visit us at our Hyderabad academy</p>
                   </div>
                   <div className="h-80 md:h-96">
                     <iframe
-                      title="Bharat Chess Academy Location"
+                      title="Location Map"
                       src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.8902674607427!2d78.50310917499912!3d17.322055904365462!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb9992786f1711%3A0xc2a03126f2eff5c4!2s11-13-75%20Road%20No%202%2C%20Alkapuri%2C%20Kothapet%2C%20Hyderabad%2C%20Telangana%20500035!5e0!3m2!1sen!2sin!4v1694871600000!5m2!1sen!2sin"
-                      width="100%"
-                      height="100%"
-                      style={{ border: 0 }}
-                      allowFullScreen
-                      loading="lazy"
-                      referrerPolicy="no-referrer-when-downgrade"
-                      className="rounded-b-3xl"
+                      width="100%" height="100%" style={{ border: 0 }} allowFullScreen loading="lazy" className="rounded-b-3xl"
                     ></iframe>
                   </div>
                 </CardContent>
               </Card>
 
-              {/* Quick Response Info */}
               <Card className="bg-gradient-to-br from-purple-50 to-pink-50 border-2 border-purple-200 rounded-3xl shadow-2xl">
                 <CardContent className="p-6">
                   <div className="flex items-center gap-3 mb-4">
@@ -361,18 +340,8 @@ export default function ContactPage() {
                     <h3 className="text-xl font-bold text-gray-800">Quick Response Guarantee</h3>
                   </div>
                   <div className="space-y-3 text-sm text-gray-600">
-                    <div className="flex items-center gap-2">
-                      <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
-                      <span>Response within 2 hours during business hours</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
-                      <span>24/7 WhatsApp support for urgent inquiries</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
-                      <span>Free consultation for new students</span>
-                    </div>
+                    <p className="flex items-center gap-2"><span className="w-2 h-2 bg-purple-500 rounded-full"></span> Response within 2 hours during business hours</p>
+                    <p className="flex items-center gap-2"><span className="w-2 h-2 bg-purple-500 rounded-full"></span> 24/7 WhatsApp support for urgent inquiries</p>
                   </div>
                 </CardContent>
               </Card>
@@ -385,15 +354,11 @@ export default function ContactPage() {
       <section className="relative py-16 px-4 bg-white/80 backdrop-blur-sm">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-4xl font-bold mb-6 bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent">
-              Frequently Asked Questions
-            </h2>
-            <p className="text-xl text-gray-600">Quick answers to common questions</p>
+            <h2 className="text-4xl font-bold mb-6 bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent">FAQs</h2>
           </div>
-          
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {faqs.map((faq, i) => (
-              <Card key={i} className="bg-white border-2 border-gray-200 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+              <Card key={i} className="bg-white border-2 border-gray-200 rounded-2xl shadow-lg hover:shadow-xl transition-all">
                 <CardContent className="p-6">
                   <div className="flex items-start gap-4">
                     <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
@@ -401,34 +366,12 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <h3 className="font-semibold text-lg mb-2 text-gray-800">{faq.question}</h3>
-                      <p className="text-gray-600 leading-relaxed">{faq.answer}</p>
+                      <p className="text-gray-600">{faq.answer}</p>
                     </div>
                   </div>
                 </CardContent>
               </Card>
             ))}
-          </div>
-
-          {/* CTA */}
-          <div className="text-center mt-12">
-            <div className="bg-gradient-to-r from-blue-500 to-cyan-500 rounded-3xl p-8 shadow-2xl">
-              <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
-                Still Have Questions?
-              </h3>
-              <p className="text-blue-100 text-lg mb-6">
-                We're always happy to help with any chess-related queries
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button className="bg-white text-blue-600 hover:bg-blue-50 px-8 py-3 text-lg rounded-2xl font-semibold">
-                  <Phone className="w-5 h-5 mr-2" />
-                  Call Now
-                </Button>
-                <Button variant="outline" className="border-2 border-white text-white hover:bg-white/10 px-8 py-3 text-lg rounded-2xl font-semibold">
-                  <MessageCircle className="w-5 h-5 mr-2" />
-                  WhatsApp
-                </Button>
-              </div>
-            </div>
           </div>
         </div>
       </section>
