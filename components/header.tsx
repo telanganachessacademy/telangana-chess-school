@@ -79,7 +79,7 @@ export function Header() {
           >
             <div className="relative w-12 h-12  rounded-xl flex items-center justify-center transform group-hover:scale-105 transition-transform duration-300 ">
               <Image
-                src="/logo.ico"
+                src="/logo.jpeg"
                 alt="Telangana Chess School Logo"
                 width={40}
                 height={40}
