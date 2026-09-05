@@ -29,7 +29,7 @@ export function Header() {
       href: "https://telanganachessacademy.com/events",
       isExternal: true,
     },
-    { name: "Courses", href: "/courses" },
+    { name: "COURSES", href: "/courses" },
     // {
     //   name: "About",
     //   href: "/about",
@@ -40,10 +40,10 @@ export function Header() {
     //     { name: "Achievements", href: "/about/#achievements" },
     //   ],
     // },
-    { name: "Our Coaches", href: "/coaches" },
-    { name: "Gallery", href: "/gallery" },
-    { name: "Blogs", href: "/blogs" },
-    { name: "Contact", href: "/contact" },
+    { name: "OUR COACHES", href: "/coaches" },
+    { name: "GALLERY", href: "/gallery" },
+    { name: "BLOGS", href: "/blogs" },
+    { name: "CONTACT", href: "/contact" },
   ];
 
   return (
