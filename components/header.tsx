@@ -20,8 +20,8 @@ export function Header() {
   const navItems: NavItem[] = [
     { name: "Home", href: "/" },
     {
-      name: "ONLINE COACHING",
-      href: "https://app.chesslang.com/app",
+      name: "CLASSROOM",
+      href: "https://app.chesslang.com",
       isExternal: true,
     },
     {
