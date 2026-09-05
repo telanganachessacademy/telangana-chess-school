@@ -47,7 +47,7 @@ export function HeroSection() {
     {
       href: "https://meet.google.com/azx-brjh-ccv",
       icon: Bell,
-      label: "HCII MEETING",
+      label: "HCI MEETING",
       bg: "from-rose-500 to-pink-600",
     },
     {
