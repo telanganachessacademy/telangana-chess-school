@@ -31,12 +31,104 @@ export function Footer() {
   ];
 
   const academyLinks = [
-    { name: "Telangana Chess Academy", href: "https://telanganachessacademy.com/", domain: "telanganachessacademy.com" },
-    { name: "Telangana Chess School", href: "https://www.telanganachessschool.com", domain: "telanganachessschool.com" },
-    { name: "Bharat Chess Academy", href: "https://www.bharatchessacademy.com", domain: "bharatchessacademy.com" },
-    { name: "Bharat Chess Institute", href: "http://www.bharatchessinstitute.com", domain: "bharatchessinstitute.com" },
-    { name: "Hyderabad Chess Institute", href: "https://www.hyderabadchessinstitute.com", domain: "hyderabadchessinstitute.com" },
-  ];
+  // Telangana Network
+  {
+    name: "Telangana Chess Academy",
+    href: "https://telanganachessacademy.com/",
+    domain: "telanganachessacademy.com",
+    color: "group-hover:text-blue-600",
+  },
+  {
+    name: "Telangana Chess Institute",
+    href: "https://telanganachess.com/",
+    domain: "telanganachess.com",
+    color: "group-hover:text-indigo-600",
+  },
+  {
+    name: "Telangana Chess School",
+    href: "https://www.telanganachessschool.com/",
+    domain: "telanganachessschool.com",
+    color: "group-hover:text-emerald-600",
+  },
+  {
+    name: "Telangana Chess School",
+    href: "https://www.telanganachessachool.com/",
+    domain: "telanganachessachool.com",
+    color: "group-hover:text-teal-600",
+  },
+  {
+    name: "Telangana Chess Foundation",
+    href: "https://www.telanganachessfoundation.com/",
+    domain: "telanganachessfoundation.com",
+    color: "group-hover:text-cyan-600",
+  },
+  {
+    name: "Telangana Sports Academy",
+    href: "https://www.telanganasportsacademy.com/",
+    domain: "telanganasportsacademy.com",
+    color: "group-hover:text-green-600",
+  },
+  {
+    name: "Telangana Chess Centre",
+    href: "https://www.telanganachesscentre.com/",
+    domain: "telanganachesscentre.com",
+    color: "group-hover:text-blue-600",
+  },
+
+  // Bharat Network
+  {
+    name: "Bharat Chess Academy",
+    href: "https://www.bharatchessacademy.com/",
+    domain: "bharatchessacademy.com",
+    color: "group-hover:text-emerald-600",
+  },
+  {
+    name: "Bharat Chess School",
+    href: "https://bharatchess.com/",
+    domain: "bharatchess.com",
+    color: "group-hover:text-orange-600",
+  },
+  {
+    name: "Bharat Chess School",
+    href: "https://www.bharatchessschool.com/",
+    domain: "bharatchessschool.com",
+    color: "group-hover:text-amber-600",
+  },
+  {
+    name: "Bharat Chess Institute",
+    href: "http://www.bharatchessinstitute.com/",
+    domain: "bharatchessinstitute.com",
+    color: "group-hover:text-rose-600",
+  },
+  {
+    name: "Bharat Sports Academy",
+    href: "https://www.bharatsportsacademy.com/",
+    domain: "bharatsportsacademy.com",
+    color: "group-hover:text-red-600",
+  },
+
+  // Hyderabad Network
+  {
+    name: "Hyderabad Chess Institute",
+    href: "https://www.hyderabadchessinstitute.com/",
+    domain: "hyderabadchessinstitute.com",
+    color: "group-hover:text-purple-600",
+  },
+  {
+    name: "Hyderabad Chess Club",
+    href: "https://www.hyderabadchessclub.com/",
+    domain: "hyderabadchessclub.com",
+    color: "group-hover:text-pink-600",
+  },
+
+  // Student Platform
+  {
+    name: "Live Student Classroom",
+    href: "https://app.chesslang.com/app",
+    domain: "app.chesslang.com",
+    color: "group-hover:text-violet-600",
+  },
+];
 
   const stats = [
     { icon: Trophy, number: "500+", label: "Students Trained" },
