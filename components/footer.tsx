@@ -40,8 +40,8 @@ export function Footer() {
   },
   {
     name: "Telangana Chess Institute",
-    href: "https://telanganachess.com/",
-    domain: "telanganachess.com",
+    href: "https://telanganachessinstitute.com/",
+    domain: "telanganachessinstitute.com",
     color: "group-hover:text-indigo-600",
   },
   {
@@ -52,8 +52,8 @@ export function Footer() {
   },
   {
     name: "Telangana Chess School",
-    href: "https://www.telanganachessachool.com/",
-    domain: "telanganachessachool.com",
+    href: "https://www.telanganachess.com/",
+    domain: "telanganachess.com",
     color: "group-hover:text-teal-600",
   },
   {
