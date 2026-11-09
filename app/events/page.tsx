@@ -36,7 +36,7 @@ export default function EventsPage() {
       category: "tournament",
       date: "2024-03-15",
       time: "09:00 AM",
-      location: "Hyderabad Convention Center",
+      location: "Hyderabad Chess Institute",
       participants: "200+",
       prize: "₹50,000",
       description: "Annual state-level championship open to all ages.",
