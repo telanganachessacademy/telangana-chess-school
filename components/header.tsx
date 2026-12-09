@@ -21,7 +21,7 @@ export function Header() {
     { name: "Home", href: "/" },
     {
       name: "CLASSROOM",
-      href: "https://app.chesslang.com",
+      href: "https://tcaonline.telanganachessacademy.com",
       isExternal: true,
     },
     {
