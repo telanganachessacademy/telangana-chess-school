@@ -125,7 +125,7 @@ export function HeroSection() {
               </Link>
 
               {/* Button 2: Deep Violet/Indigo Gradient */}
-              <Link href="https://svc-ui-7.netlify.app/login" target="_blank">
+              <Link href="https://tcsonline.telanganachessschool.com" target="_blank">
                 <Button
                   size="lg"
                   className="bg-gradient-to-r from-violet-700 to-fuchsia-700 hover:opacity-90 text-white font-bold px-8 py-7 rounded-2xl shadow-2xl transition-all duration-300 text-lg group animate-pulse-glow w-full sm:w-auto"
