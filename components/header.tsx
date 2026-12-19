@@ -26,7 +26,7 @@ export function Header() {
     },
     {
       name: "EVENTS",
-      href: "https://telanganachessacademy.com/events",
+      href: "https://tcachessevents.com/",
       isExternal: true,
     },
     { name: "COURSES", href: "/courses" },
